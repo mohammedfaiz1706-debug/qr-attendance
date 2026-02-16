@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QR Attendance</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<h2>Scan to Mark Attendance</h2>
+<div id="qrcode"></div>
+
+<script>
+function generateQR() {
+  document.getElementById("qrcode").innerHTML = "";
+
+  let token = Math.floor(Date.now() / 15000);
+
+ let url = "https://mohammedfaiz1706.github.io/qr-attendance/attendance.html?token=" + token;
+
+
+  new QRCode(document.getElementById("qrcode"), url);
+}
+
+generateQR();
+setInterval(generateQR, 15000);
+</script>
+
+</body>
+</html>
