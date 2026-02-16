@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Mark Attendance</h2>
+
+<input type="text" id="name" placeholder="Enter Name"><br><br>
+<input type="text" id="usn" placeholder="Enter USN"><br><br>
+
+<button onclick="submitAttendance()">Submit</button>
+
+<script>
+async function submitAttendance() {
+  const name = document.getElementById("name").value;
+  const usn = document.getElementById("usn").value;
+  
+  const token = new URLSearchParams(window.location.search).get("token");
+
+  await fetch("https://script.google.com/macros/s/AKfycbzViw-PvL7tR9qu2sL2BBkDemGJeu6xV4nl8TzqYgzzghdKkwDiOkA1TQvdo-DPRO7SLg/exec", {
+    method: "POST",
+    body: JSON.stringify({
+      name: name,
+      usn: usn,
+      token: token
+    })
+  });
+
+  alert("Attendance Submitted!");
+}
+</script>
+
+</body>
+</html>
